@@ -1,0 +1,44 @@
+# Builds tools/android.Dockerfile and runs the same build inside it, so a
+# change to the image (a Dependabot bump of its base image, say) is checked the
+# way it is used locally, with tools/gradle.sh.
+name: Build image
+
+on:
+  push:
+    paths:
+      - tools/android.Dockerfile
+      - tools/gradle.sh
+      - .github/workflows/build-image.yml
+  pull_request:
+    paths:
+      - tools/android.Dockerfile
+      - tools/gradle.sh
+      - .github/workflows/build-image.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-in-image:
+    name: Build in the Docker image
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build the image
+        run: docker build -t swampface-android-build -f tools/android.Dockerfile tools
+
+      - name: Create the Gradle cache volume
+        run: |
+          docker volume create swampface-gradle
+          docker run --rm -v swampface-gradle:/gradle-home swampface-android-build \
+            chown "$(id -u):$(id -g)" /gradle-home
+
+      - name: Build, test and lint
+        run: tools/gradle.sh assembleDebug testDebugUnitTest lintDebug

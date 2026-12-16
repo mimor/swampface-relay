@@ -1,0 +1,36 @@
+# Weekly version updates. Minor and patch updates of each ecosystem arrive
+# together in one pull request; a major update gets a pull request of its own.
+# Dependabot only bumps what is already here, so it adds no new libraries; check
+# a major bump's licence and dependencies before merging all the same, as the
+# relay ships on F-Droid (free software only, no Google Play Services).
+version: 2
+updates:
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      gradle-minor-and-patch:
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: docker
+    directory: /tools
+    schedule:
+      interval: weekly
+    groups:
+      docker-minor-and-patch:
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions-minor-and-patch:
+        update-types:
+          - minor
+          - patch
