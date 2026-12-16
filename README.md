@@ -85,6 +85,28 @@ A release is a `relay-v<version>` tag on a commit whose `versionName` and `versi
 `app/build.gradle.kts` match it, with a changelog in
 `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt`. F-Droid builds from those tags.
 
+Pushing the tag also runs the Release workflow (`.github/workflows/release.yml`): it builds the
+release APK, signs it with the release key and attaches it, with a SHA-256 sum, to a GitHub release
+whose notes are the changelog. For a tag pushed before the workflow existed, run it from Actions >
+Release > Run workflow with the tag. The key comes from four repository secrets:
+
+| Secret | Holds |
+|---|---|
+| `RELEASE_KEYSTORE_BASE64` | the keystore file, base64-encoded |
+| `RELEASE_KEYSTORE_PASSWORD` | the keystore password |
+| `RELEASE_KEY_ALIAS` | the key's alias |
+| `RELEASE_KEY_PASSWORD` | the key's password |
+
+Keep the keystore safe and backed up outside the repository: every later release must be signed
+with the same key, or Android refuses to install it over the previous one.
+
+## CI and dependency updates
+
+The Build workflow builds the debug APK and runs the unit tests and Android lint on every push and
+pull request. Build image runs the same build inside `tools/android.Dockerfile` whenever the image
+or `tools/gradle.sh` changes. Dependabot (`.github/dependabot.yml`) proposes Gradle, Docker and
+GitHub Actions updates weekly, minor and patch updates of each together in one pull request.
+
 ## Licence
 
 MIT, see [LICENSE](LICENSE). The fonts in `app/src/main/res/font` (Orbitron, Chakra Petch, Inter)

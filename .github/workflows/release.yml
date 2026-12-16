@@ -1,0 +1,97 @@
+# Builds the release APK for a relay-v<version> tag, signs it with the release
+# key from the repository secrets and attaches it to a GitHub release, with the
+# fastlane changelog as its notes. Run it by hand (Actions > Release > Run
+# workflow) for a tag pushed before this workflow existed, such as relay-v0.1.0.
+name: Release
+
+on:
+  push:
+    tags:
+      - relay-v*
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing relay-v<version> tag to release
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ inputs.tag || github.ref_name }}
+
+jobs:
+  release:
+    name: Signed release APK
+    runs-on: ubuntu-24.04
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ env.TAG }}
+          persist-credentials: false
+
+      - name: Check the tag against the version
+        run: |
+          version="${TAG#relay-v}"
+          name="$(sed -nE 's/^ *versionName = "(.*)"$/\1/p' app/build.gradle.kts)"
+          code="$(sed -nE 's/^ *versionCode = ([0-9]+)$/\1/p' app/build.gradle.kts)"
+          if [ "$name" != "$version" ]; then
+            echo "::error::Tag $TAG does not match versionName $name"
+            exit 1
+          fi
+          changelog="fastlane/metadata/android/en-US/changelogs/$code.txt"
+          if [ ! -f "$changelog" ]; then
+            echo "::error::No changelog at $changelog"
+            exit 1
+          fi
+          {
+            echo "VERSION=$version"
+            echo "CHANGELOG=$changelog"
+          } >> "$GITHUB_ENV"
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          cache-provider: basic
+          cache-read-only: true
+
+      - name: Build and test the release APK
+        run: ./gradlew assembleRelease testReleaseUnitTest
+
+      - name: Sign the APK
+        env:
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: |
+          if [ -z "$RELEASE_KEYSTORE_BASE64" ]; then
+            echo "::error::The RELEASE_KEYSTORE_BASE64 secret is not set"
+            exit 1
+          fi
+          build_tools="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 | sort -V | tail -n 1)"
+          keystore="$RUNNER_TEMP/release.jks"
+          apk="swampface-relay-$VERSION.apk"
+          printf '%s' "$RELEASE_KEYSTORE_BASE64" | base64 -d > "$keystore"
+          "$build_tools/zipalign" -f 4 app/build/outputs/apk/release/app-release-unsigned.apk \
+            "$RUNNER_TEMP/aligned.apk"
+          "$build_tools/apksigner" sign --ks "$keystore" \
+            --ks-pass env:RELEASE_KEYSTORE_PASSWORD --ks-key-alias "$RELEASE_KEY_ALIAS" \
+            --key-pass env:RELEASE_KEY_PASSWORD --out "$apk" "$RUNNER_TEMP/aligned.apk"
+          rm -f "$keystore" "$RUNNER_TEMP/aligned.apk"
+          "$build_tools/apksigner" verify --print-certs "$apk"
+          sha256sum "$apk" > "$apk.sha256"
+          echo "APK=$apk" >> "$GITHUB_ENV"
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$TAG" "$APK" "$APK.sha256" --verify-tag \
+            --title "Swampface relay $VERSION" --notes-file "$CHANGELOG"
