@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"
+  android:fitsSystemWindows="true">
+
+  <LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+      style="@style/Relay.Heading"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:layout_marginBottom="20dp"
+      android:text="@string/heading" />
+
+    <TextView
+      style="@style/Relay.Label"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:layout_marginBottom="8dp"
+      android:text="@string/last_stats" />
+
+    <LinearLayout
+      style="@style/Relay.Panel"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content">
+
+      <TextView
+        android:id="@+id/stats_member"
+        style="@style/Relay.Heading"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/cyan"
+        android:textSize="18sp" />
+
+      <TextView
+        android:id="@+id/stats_rank"
+        style="@style/Relay.Body"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:fontFamily="@font/chakra_petch_semibold"
+        android:textColor="@color/neon_green"
+        android:textSize="20sp" />
+
+      <TextView
+        android:id="@+id/stats_pass"
+        style="@style/Relay.Body"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:textColor="@color/magenta" />
+
+      <TextView
+        android:id="@+id/stats_fetched"
+        style="@style/Relay.Body"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:textColor="@color/amber"
+        android:textSize="14sp" />
+
+      <TextView
+        android:id="@+id/stats_problem"
+        style="@style/Relay.Body"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:textColor="@color/alert_red"
+        android:textSize="14sp"
+        android:visibility="gone" />
+
+      <Button
+        android:id="@+id/fetch_button"
+        style="@style/Relay.Button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:text="@string/fetch_now" />
+    </LinearLayout>
+
+    <TextView
+      style="@style/Relay.Label"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:layout_marginTop="24dp"
+      android:layout_marginBottom="8dp"
+      android:text="@string/watch" />
+
+    <LinearLayout
+      style="@style/Relay.Panel"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content">
+
+      <TextView
+        android:id="@+id/write_status"
+        style="@style/Relay.Body"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/neon_green"
+        android:textSize="14sp" />
+
+      <TextView
+        android:id="@+id/write_failure"
+        style="@style/Relay.Body"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:textColor="@color/alert_red"
+        android:textSize="14sp" />
+    </LinearLayout>
+
+    <TextView
+      style="@style/Relay.Label"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:layout_marginTop="24dp"
+      android:layout_marginBottom="8dp"
+      android:text="@string/settings" />
+
+    <LinearLayout
+      style="@style/Relay.Panel"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content">
+
+      <TextView
+        style="@style/Relay.Body"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="14sp"
+        android:text="@string/member_label" />
+
+      <EditText
+        android:id="@+id/member_input"
+        style="@style/Relay.Input"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/member_hint"
+        android:importantForAutofill="no"
+        android:inputType="text|textNoSuggestions"
+        android:maxLines="1" />
+
+      <TextView
+        style="@style/Relay.Body"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:textSize="14sp"
+        android:text="@string/interval_label" />
+
+      <EditText
+        android:id="@+id/interval_input"
+        style="@style/Relay.Input"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:importantForAutofill="no"
+        android:inputType="number"
+        android:maxLength="3"
+        android:maxLines="1" />
+
+      <TextView
+        style="@style/Relay.Body"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:textSize="14sp"
+        android:text="@string/watch_label" />
+
+      <Spinner
+        android:id="@+id/watch_spinner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:backgroundTint="@color/cyan"
+        android:popupBackground="@color/swamp_background" />
+
+      <TextView
+        android:id="@+id/watch_permission"
+        style="@style/Relay.Body"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/amber"
+        android:textSize="14sp"
+        android:text="@string/watch_needs_permission"
+        android:visibility="gone" />
+
+      <Button
+        android:id="@+id/allow_button"
+        style="@style/Relay.Button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:text="@string/allow_bluetooth"
+        android:visibility="gone" />
+
+      <TextView
+        android:id="@+id/settings_problem"
+        style="@style/Relay.Body"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:textColor="@color/alert_red"
+        android:textSize="14sp"
+        android:visibility="gone" />
+
+      <Button
+        android:id="@+id/save_button"
+        style="@style/Relay.Button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:text="@string/save" />
+    </LinearLayout>
+  </LinearLayout>
+</ScrollView>

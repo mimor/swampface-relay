@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- swamp-club.com colours -->
+<resources>
+  <color name="swamp_background">#060c0a</color>
+  <color name="neon_green">#39ff14</color>
+  <color name="cyan">#22d3ee</color>
+  <color name="amber">#fbbf24</color>
+  <color name="magenta">#e879f9</color>
+  <color name="alert_red">#ff003c</color>
+  <color name="panel">#0d1a15</color>
+  <color name="muted">#8aa89a</color>
+</resources>

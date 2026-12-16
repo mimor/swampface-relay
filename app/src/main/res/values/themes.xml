@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <style name="Theme.Relay" parent="android:Theme.Material.NoActionBar">
+    <item name="android:windowBackground">@color/swamp_background</item>
+    <item name="android:colorBackground">@color/swamp_background</item>
+    <item name="android:statusBarColor">@color/swamp_background</item>
+    <item name="android:navigationBarColor">@color/swamp_background</item>
+    <item name="android:colorPrimary">@color/neon_green</item>
+    <item name="android:colorAccent">@color/neon_green</item>
+    <item name="android:colorControlActivated">@color/neon_green</item>
+    <item name="android:textColorPrimary">@android:color/white</item>
+    <item name="android:textColorSecondary">@color/muted</item>
+    <item name="android:fontFamily">@font/inter</item>
+  </style>
+
+  <style name="Relay.Heading" parent="">
+    <item name="android:fontFamily">@font/orbitron</item>
+    <item name="android:textColor">@color/neon_green</item>
+    <item name="android:textSize">22sp</item>
+    <item name="android:letterSpacing">0.08</item>
+  </style>
+
+  <style name="Relay.Label" parent="">
+    <item name="android:fontFamily">@font/chakra_petch_semibold</item>
+    <item name="android:textColor">@color/cyan</item>
+    <item name="android:textSize">13sp</item>
+    <item name="android:textAllCaps">true</item>
+    <item name="android:letterSpacing">0.1</item>
+  </style>
+
+  <style name="Relay.Body" parent="">
+    <item name="android:fontFamily">@font/inter</item>
+    <item name="android:textColor">@android:color/white</item>
+    <item name="android:textSize">16sp</item>
+  </style>
+
+  <style name="Relay.Panel" parent="">
+    <item name="android:background">@drawable/panel</item>
+    <item name="android:padding">16dp</item>
+    <item name="android:orientation">vertical</item>
+  </style>
+
+  <style name="Relay.Button" parent="android:Widget.Material.Button.Borderless.Colored">
+    <item name="android:fontFamily">@font/chakra_petch_semibold</item>
+    <item name="android:textColor">@color/neon_green</item>
+    <item name="android:background">@drawable/button</item>
+  </style>
+
+  <style name="Relay.Input" parent="">
+    <item name="android:fontFamily">@font/inter</item>
+    <item name="android:textColor">@android:color/white</item>
+    <item name="android:textColorHint">@color/muted</item>
+    <item name="android:backgroundTint">@color/cyan</item>
+  </style>
+</resources>

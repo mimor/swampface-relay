@@ -1,0 +1,20 @@
+Swampface relay shows a swamp-club.com member's Rank and Season pass on a UNA Watch, by feeding the Swampface watch face.
+
+The watch has no internet connection of its own. Every few minutes the relay fetches the member's public stats from swamp-club.com and writes them to the watch over Bluetooth, where the Swampface face draws them round the time: the score and rank tier above the clock, and the Season pass as a ring round the edge. Stats that are too old stay on the face, dimmed, with their age.
+
+<b>What you need</b>
+<ul>
+<li>A UNA Watch with the Swampface face, installed from the UNA app store through UNA's official app.</li>
+<li>The watch paired to the phone through the official app. The relay connects to that pairing; it never pairs, unpairs or changes it.</li>
+</ul>
+
+<b>Settings</b>
+<ul>
+<li>Username: the swamp-club member to show.</li>
+<li>Refresh interval: 5 to 120 minutes, 10 by default.</li>
+<li>Watch: one of the phone's paired devices.</li>
+</ul>
+
+The relay only ever writes one file on the watch, the stats file in the Swampface face's own folder. It runs beside UNA's official app, which keeps doing everything else.
+
+swamp-club.com is a third-party service, and this app is not made by or affiliated with it. No tracking and no analytics.

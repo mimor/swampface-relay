@@ -1,0 +1,1 @@
+First release: fetches a member's Rank and Season pass from swamp-club.com and writes them to the Swampface watch face over Bluetooth.

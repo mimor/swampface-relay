@@ -1,0 +1,31 @@
+{
+  "genesisPass": {
+    "campaign": "genesis",
+    "username": "mimor",
+    "passXp": 4740,
+    "currentTier": 12,
+    "totalTiers": 15,
+    "hasPremium": true,
+    "nextTier": {
+      "n": 13,
+      "name": "Wire Gator",
+      "cumXp": 5250,
+      "premiumName": "Wire Gator · Prismatic"
+    },
+    "xpIntoCurrent": 240,
+    "xpForNext": 750,
+    "toNext": 510,
+    "ladderFraction": 0.8213333333333334
+  },
+  "username": "mimor",
+  "name": "mimor",
+  "memberSince": "June 2026",
+  "tierData": {
+    "tierName": "Murk Beast",
+    "tier": 4,
+    "ordinal": 10,
+    "isAdmin": false
+  },
+  "canonicalScore": 718454,
+  "standingUnavailable": false
+}
