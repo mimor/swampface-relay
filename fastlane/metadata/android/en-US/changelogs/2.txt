@@ -1,0 +1,1 @@
+Maintenance release: builds with Android Gradle Plugin 9.5, Gradle 9.9 and Kotlin 2.5, and updates WorkManager to 2.12 and kotlinx.serialization to 1.13. The app works as before.
