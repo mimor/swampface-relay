@@ -6,7 +6,7 @@ plugins {
 
 android {
   namespace = "be.morraye.swampface.relay"
-  compileSdk = 34
+  compileSdk = 35
   defaultConfig {
     applicationId = "be.morraye.swampface.relay"
     minSdk = 26
@@ -32,7 +32,7 @@ kotlin {
 }
 
 dependencies {
-  implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
-  implementation("androidx.work:work-runtime:2.9.1")
+  implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
+  implementation("androidx.work:work-runtime:2.12.0")
   testImplementation("junit:junit:4.13.2")
 }
