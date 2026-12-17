@@ -24,6 +24,9 @@ jobs:
   release:
     name: Signed release APK
     runs-on: ubuntu-24.04
+    # The signing key lives in this environment, which only relay-v* tags and
+    # main (for a manual run) may deploy to.
+    environment: release
     env:
       TAG: ${{ inputs.tag || github.ref_name }}
     steps:
