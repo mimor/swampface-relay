@@ -88,7 +88,8 @@ A release is a `relay-v<version>` tag on a commit whose `versionName` and `versi
 Pushing the tag also runs the Release workflow (`.github/workflows/release.yml`): it builds the
 release APK, signs it with the release key and attaches it, with a SHA-256 sum, to a GitHub release
 whose notes are the changelog. For a tag pushed before the workflow existed, run it from Actions >
-Release > Run workflow with the tag. The key comes from four repository secrets:
+Release > Run workflow with the tag. The key comes from four secrets of the `release` environment, which only `relay-v*` tags and `main`
+(for a manual run) may use:
 
 | Secret | Holds |
 |---|---|
