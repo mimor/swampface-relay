@@ -5,7 +5,7 @@
 #   docker build -t swampface-android-build -f tools/android.Dockerfile tools
 #
 # See README.md for the cache volume and the build commands.
-FROM eclipse-temurin:22-jdk-jammy
+FROM eclipse-temurin:25-jdk-jammy
 
 ARG CMDLINE_TOOLS=11076708
 ARG GRADLE_VERSION=8.9
